@@ -1,0 +1,224 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Clash Display - self-hosted fallback via CDN */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('https://cdn.fontshare.com/wf/E2LWCMSD2HMHHJXPF7TNR4S4HM4HQNGF/6GOFITFPJC2KFFXZKNVIGYJCKGRMDCBI/W4P7LYP6OQYCVYPFOMZGIKWSALC5MDIO.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('https://cdn.fontshare.com/wf/E2LWCMSD2HMHHJXPF7TNR4S4HM4HQNGF/6GOFITFPJC2KFFXZKNVIGYJCKGRMDCBI/W4P7LYP6OQYCVYPFOMZGIKWSALC5MDIO.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --deep-blue: #002891;
+    --hover-blue: #001F73;
+    --white: #FFFFFF;
+    --light-gray: #F5F5F5;
+    --muted-text: #8C8C8C;
+    --card-border: #E5E5E5;
+    --black: #1A1A1A;
+
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --border: 0 0% 90%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 55%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    line-height: 1.6;
+    color: var(--black);
+    background-color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* Lenis smooth scroll */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  /* Typography utilities */
+  .font-display {
+    font-family: 'Clash Display', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .text-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .text-body-small {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+  }
+
+  /* Link underline effect */
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card-hover:hover {
+    border-color: var(--deep-blue);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 40, 145, 0.08);
+  }
+
+  /* Interest card hover */
+  .interest-card {
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .interest-card:hover {
+    border-color: var(--deep-blue);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 40, 145, 0.08);
+  }
+
+  .interest-card:hover .interest-card-title {
+    transform: translateX(8px);
+  }
+
+  .interest-card:hover .interest-card-icon {
+    transform: rotate(15deg);
+  }
+
+  .interest-card-title {
+    transition: transform 0.3s ease;
+  }
+
+  .interest-card-icon {
+    transition: transform 0.3s ease;
+  }
+
+  /* Rotating ring animation */
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-rotate-slow {
+    animation: rotate 60s linear infinite;
+  }
+
+  .animate-rotate-slow-reverse {
+    animation: rotate 60s linear infinite reverse;
+  }
+
+  .ring-hover-container:hover .animate-rotate-slow,
+  .ring-hover-container:hover .animate-rotate-slow-reverse {
+    animation-duration: 120s;
+  }
+
+  /* Splitting.js character wrapper */
+  .char-wrap {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .word-wrap {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  /* Mobile menu overlay */
+  .mobile-menu-enter {
+    opacity: 0;
+  }
+
+  .mobile-menu-enter-active {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  .mobile-menu-exit {
+    opacity: 1;
+  }
+
+  .mobile-menu-exit-active {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+}
